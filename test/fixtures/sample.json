@@ -1,0 +1,60 @@
+{
+  "runs": [
+    {
+      "id": 1,
+      "workflowName": "ci",
+      "repo": "acme/app",
+      "headBranch": "feature-x",
+      "defaultBranch": "main",
+      "event": "push",
+      "conclusion": "success",
+      "createdAt": "2026-05-01T00:00:00Z",
+      "updatedAt": "2026-05-01T00:20:00Z",
+      "runAttempt": 2
+    },
+    {
+      "id": 2,
+      "workflowName": "ci",
+      "repo": "acme/app",
+      "headBranch": "feature-x",
+      "defaultBranch": "main",
+      "event": "push",
+      "conclusion": "success",
+      "createdAt": "2026-05-01T00:10:00Z",
+      "updatedAt": "2026-05-01T00:25:00Z",
+      "runAttempt": 1
+    }
+  ],
+  "jobs": [
+    {
+      "id": 11,
+      "runId": 1,
+      "name": "e2e",
+      "os": "linux",
+      "startedAt": "2026-05-01T00:00:00Z",
+      "completedAt": "2026-05-01T00:18:00Z",
+      "conclusion": "failure",
+      "runAttempt": 1
+    },
+    {
+      "id": 12,
+      "runId": 1,
+      "name": "e2e",
+      "os": "linux",
+      "startedAt": "2026-05-01T00:18:00Z",
+      "completedAt": "2026-05-01T00:33:00Z",
+      "conclusion": "success",
+      "runAttempt": 2
+    },
+    {
+      "id": 21,
+      "runId": 2,
+      "name": "e2e",
+      "os": "linux",
+      "startedAt": "2026-05-01T00:10:00Z",
+      "completedAt": "2026-05-01T00:25:00Z",
+      "conclusion": "success",
+      "runAttempt": 1
+    }
+  ]
+}

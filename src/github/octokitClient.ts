@@ -24,8 +24,8 @@ export class OctokitGitHubClient implements GitHubClient {
   ): Promise<RawWorkflowJob[]> {
     const [owner, name] = repo.split("/");
     const res = await this.octokit.paginate(
-      this.octokit.actions.listJobsForWorkflowRunAttempt,
-      { owner: owner!, repo: name!, run_id: runId, attempt_number: 1, per_page: 100 },
+      this.octokit.actions.listJobsForWorkflowRun,
+      { owner: owner!, repo: name!, run_id: runId, filter: "all", per_page: 100 },
     );
     return res as unknown as RawWorkflowJob[];
   }

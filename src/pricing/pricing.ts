@@ -18,3 +18,8 @@ export function jobCostUsd(job: WorkflowJob): number {
   const rate = PER_MINUTE_USD[job.os] * mult;
   return round2(billableMinutes(job) * rate);
 }
+
+export function jobCostUsdRaw(job: WorkflowJob): number {
+  const mult = job.runnerMultiplier ?? 1;
+  return billableMinutes(job) * PER_MINUTE_USD[job.os] * mult;
+}

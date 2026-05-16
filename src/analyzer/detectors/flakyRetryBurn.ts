@@ -1,5 +1,5 @@
 import type { Finding, WorkflowJob, WorkflowRun } from "../../types";
-import { billableMinutes, jobCostUsd, round2 } from "../../pricing/pricing";
+import { billableMinutes, jobCostUsdRaw, round2 } from "../../pricing/pricing";
 import { groupBy } from "../util";
 
 export function flakyRetryBurn(
@@ -23,7 +23,7 @@ export function flakyRetryBurn(
     if (failedEarlier.length === 0) continue;
     for (const fj of failedEarlier) {
       wastedMinutes += billableMinutes(fj);
-      wastedDollars += jobCostUsd(fj);
+      wastedDollars += jobCostUsdRaw(fj);
     }
     flakyKeys.push(key);
   }

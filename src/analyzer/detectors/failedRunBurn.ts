@@ -1,5 +1,5 @@
 import type { Finding, WorkflowJob, WorkflowRun } from "../../types";
-import { billableMinutes, jobCostUsd, round2 } from "../../pricing/pricing";
+import { billableMinutes, jobCostUsdRaw, round2 } from "../../pricing/pricing";
 import { groupBy, sumBy } from "../util";
 
 export function failedRunBurn(
@@ -15,7 +15,7 @@ export function failedRunBurn(
   for (const run of failed) {
     const rj = jobsByRun.get(run.id) ?? [];
     wastedMinutes += sumBy(rj, billableMinutes);
-    wastedDollars += sumBy(rj, jobCostUsd);
+    wastedDollars += sumBy(rj, jobCostUsdRaw);
   }
 
   return [

@@ -13,14 +13,11 @@ function main(): void {
     jobs: WorkflowJob[];
   };
   const findings = analyze(data.runs, data.jobs);
-  let total = 0;
   for (const f of findings) {
-    total += f.wastedDollars;
     console.log(
       `[${f.detector}] $${f.wastedDollars} / ${f.wastedMinutes} min — ${f.fix}`,
     );
   }
-  console.log(`\nTotal quantified waste: $${Math.round(total * 100) / 100}`);
 }
 
 main();

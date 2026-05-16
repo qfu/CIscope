@@ -1,5 +1,5 @@
 import type { Finding, WorkflowJob, WorkflowRun } from "../../types";
-import { billableMinutes, jobCostUsd, round2 } from "../../pricing/pricing";
+import { billableMinutes, jobCostUsdRaw, round2 } from "../../pricing/pricing";
 import { groupBy, sumBy } from "../util";
 
 export function redundantSuperseded(
@@ -27,7 +27,7 @@ export function redundantSuperseded(
     for (const run of superseded) {
       const rj = jobsByRun.get(run.id) ?? [];
       wastedMinutes += sumBy(rj, billableMinutes);
-      wastedDollars += sumBy(rj, jobCostUsd);
+      wastedDollars += sumBy(rj, jobCostUsdRaw);
       supersededRunIds.push(run.id);
     }
   }

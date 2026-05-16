@@ -97,7 +97,7 @@ describe("repositories", () => {
     await saveFindings(db, "acme/app", [{ ...f, wastedDollars: 0.16 }]);
     const got = await getFindings(db, "acme/app");
     expect(got).toHaveLength(1);
-    expect(got[0].wastedDollars).toBe(0.16);
-    expect(got[0].evidence).toEqual({ count: 1 });
+    expect(got[0]!.wastedDollars).toBe(0.16);
+    expect(got[0]!.evidence).toEqual({ count: 1 });
   });
 });

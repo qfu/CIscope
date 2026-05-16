@@ -7,7 +7,10 @@
     "noUncheckedIndexedAccess": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "jsx": "preserve",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "plugins": [{ "name": "next" }]
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", "app", "next-env.d.ts"]
 }

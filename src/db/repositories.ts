@@ -166,3 +166,38 @@ export async function getFindings(
     fix: row.fix,
   }));
 }
+
+export interface AccountBillingRow {
+  subscriptionStatus: string;
+  trialEnd: Date | null;
+}
+
+export async function getAccountBilling(
+  db: Database,
+  installationId: number,
+): Promise<AccountBillingRow | null> {
+  const res = await db.query(
+    `select subscription_status, trial_end from accounts
+     where installation_id = $1`,
+    [installationId],
+  );
+  const row = res.rows[0];
+  if (!row) return null;
+  return {
+    subscriptionStatus: row.subscription_status,
+    trialEnd: row.trial_end == null ? null : new Date(row.trial_end),
+  };
+}
+
+export async function setSubscription(
+  db: Database,
+  installationId: number,
+  status: string,
+  trialEnd: Date | null,
+): Promise<void> {
+  await db.query(
+    `update accounts set subscription_status = $2, trial_end = $3
+     where installation_id = $1`,
+    [installationId, status, trialEnd === null ? null : trialEnd.toISOString()],
+  );
+}

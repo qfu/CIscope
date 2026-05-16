@@ -50,4 +50,20 @@ describe("handleStripeEvent", () => {
     });
     expect(res.handled).toBe(false);
   });
+
+  it("rejects a negative/non-digit client_reference_id", async () => {
+    const res = await handleStripeEvent(db, {
+      type: "checkout.session.completed",
+      data: { object: { client_reference_id: "-1" } },
+    });
+    expect(res.handled).toBe(false);
+  });
+
+  it("does not throw on an event missing data.object", async () => {
+    const res = await handleStripeEvent(db, {
+      type: "checkout.session.completed",
+      data: {},
+    });
+    expect(res.handled).toBe(false);
+  });
 });

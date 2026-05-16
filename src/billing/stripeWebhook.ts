@@ -3,7 +3,7 @@ import { setSubscription } from "../db/repositories";
 
 export interface StripeEventLike {
   type: string;
-  data: { object: { client_reference_id?: string } };
+  data?: { object?: { client_reference_id?: string } };
 }
 
 export interface HandleResult {
@@ -11,10 +11,11 @@ export interface HandleResult {
 }
 
 function installationId(ev: StripeEventLike): number | null {
-  const ref = ev.data.object.client_reference_id;
-  if (!ref) return null;
+  const ref = ev.data?.object?.client_reference_id;
+  if (!ref || !/^\d+$/.test(ref)) return null;
   const n = Number(ref);
-  return Number.isInteger(n) ? n : null;
+  if (!Number.isSafeInteger(n) || n <= 0) return null;
+  return n;
 }
 
 export async function handleStripeEvent(

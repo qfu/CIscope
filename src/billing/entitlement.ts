@@ -10,6 +10,7 @@ export function entitlementFor(
   now: Date,
 ): Entitlement {
   if (account.subscriptionStatus === "active") return "active";
+  // Boundary is exclusive and fail-closed: at now === trialEnd the account is locked.
   if (account.trialEnd && now.getTime() < account.trialEnd.getTime()) {
     return "trialing";
   }

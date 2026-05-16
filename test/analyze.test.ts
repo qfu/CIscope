@@ -41,8 +41,8 @@ describe("analyze", () => {
     expect(detectors).toContain("flakyRetryBurn");
     expect(detectors).toContain("criticalPathSlow");
     for (let i = 1; i < findings.length; i++) {
-      expect(findings[i - 1].wastedDollars).toBeGreaterThanOrEqual(
-        findings[i].wastedDollars,
+      expect(findings[i - 1]!.wastedDollars).toBeGreaterThanOrEqual(
+        findings[i]!.wastedDollars,
       );
     }
   });

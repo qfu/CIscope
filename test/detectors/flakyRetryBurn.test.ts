@@ -36,7 +36,7 @@ describe("flakyRetryBurn", () => {
       j({ runAttempt: 1, conclusion: "failure" }),
       j({ runAttempt: 2, conclusion: "success" }),
     ];
-    const [f] = flakyRetryBurn([run], jobs);
+    const f = flakyRetryBurn([run], jobs)[0]!;
     expect(f.detector).toBe("flakyRetryBurn");
     expect(f.wastedMinutes).toBe(10);
     expect(f.wastedDollars).toBe(0.08); // 10 min * 0.008

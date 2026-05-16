@@ -34,11 +34,11 @@ function j(name: string, minutes: number): WorkflowJob {
 describe("criticalPathSlow", () => {
   it("ranks top jobs by cost without claiming waste", () => {
     const jobs = [j("e2e", 30), j("e2e", 30), j("unit", 5), j("lint", 1)];
-    const [f] = criticalPathSlow([run], jobs);
+    const f = criticalPathSlow([run], jobs)[0]!;
     expect(f.wastedDollars).toBe(0);
     expect(f.wastedMinutes).toBe(0);
     const top = f.evidence.topJobs as Array<{ name: string }>;
-    expect(top[0].name).toBe("e2e");
+    expect(top[0]!.name).toBe("e2e");
   });
 
   it("returns nothing with no jobs", () => {

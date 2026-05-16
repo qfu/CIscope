@@ -14,7 +14,8 @@ export function flakyRetryBurn(
   for (const [key, group] of byRunName) {
     if (group.length < 2) continue;
     const sorted = [...group].sort((a, b) => a.runAttempt - b.runAttempt);
-    const last = sorted[sorted.length - 1];
+    const last = sorted.at(-1);
+    if (!last) continue;
     if (last.conclusion !== "success") continue;
     const failedEarlier = sorted
       .slice(0, -1)

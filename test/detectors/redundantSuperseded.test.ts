@@ -38,7 +38,7 @@ describe("redundantSuperseded", () => {
       r({ id: 1, createdAt: "2026-05-01T00:00:00Z" }),
       r({ id: 2, createdAt: "2026-05-01T00:05:00Z" }),
     ];
-    const [f] = redundantSuperseded(runs, [j(1), j(2)]);
+    const f = redundantSuperseded(runs, [j(1), j(2)])[0]!;
     expect(f.wastedMinutes).toBe(10); // run 1 superseded by run 2
     expect(f.wastedDollars).toBe(0.08);
     expect(f.evidence.supersededRunIds).toEqual([1]);

@@ -34,7 +34,7 @@ function j(runId: number): WorkflowJob {
 describe("failedRunBurn", () => {
   it("sums minutes/dollars of failed runs only", () => {
     const runs = [r(1, "failure"), r(2, "success")];
-    const [f] = failedRunBurn(runs, [j(1), j(2)]);
+    const f = failedRunBurn(runs, [j(1), j(2)])[0]!;
     expect(f.wastedMinutes).toBe(10);
     expect(f.wastedDollars).toBe(0.08);
     expect(f.evidence.failedRunCount).toBe(1);

@@ -3,7 +3,14 @@ import type { Finding, WorkflowJob, WorkflowRun } from "../types";
 import type { AccountRow, RepoRow } from "../github/normalize";
 
 function iso(value: unknown): string {
-  return new Date(value as string).toISOString();
+  if (value == null) {
+    throw new Error("unexpected null timestamp from database");
+  }
+  const d = value instanceof Date ? value : new Date(value as string);
+  if (Number.isNaN(d.getTime())) {
+    throw new Error(`unexpected invalid timestamp: ${String(value)}`);
+  }
+  return d.toISOString();
 }
 
 export async function upsertAccount(

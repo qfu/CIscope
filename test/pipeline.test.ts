@@ -58,6 +58,13 @@ describe("ingestWebhook", () => {
     expect(await getJobsForRepo(db, "acme/app")).toHaveLength(1);
   });
 
+  it("rejects a signed but non-JSON body without throwing", async () => {
+    const body = "not-json{";
+    const res = await ingestWebhook(db, "workflow_run", body, sign(body), SECRET);
+    expect(res.ok).toBe(false);
+    expect(res.reason).toBe("invalid json");
+  });
+
   it("ingests an installation event creating account and repos", async () => {
     const body = JSON.stringify({
       action: "created",

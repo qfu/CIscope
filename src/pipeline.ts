@@ -37,7 +37,12 @@ export async function ingestWebhook(
   if (!verifyWebhookSignature(rawBody, signature, secret)) {
     return { ok: false, reason: "invalid signature" };
   }
-  const payload = JSON.parse(rawBody);
+  let payload: unknown;
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return { ok: false, reason: "invalid json" };
+  }
 
   if (eventName === "workflow_run") {
     const ev = payload as WorkflowRunEvent;
